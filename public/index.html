@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quote Me — a cabinet of underlined lines</title>
+  <meta name="description" content="Search and collect memorable quotes from classics to YA fantasy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Reusable doodles: a star, a sprig of leaves, a velvet bow and a dried rose -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="star" viewBox="0 0 20 20"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10 6.4-1.4 9.2-4.4 10-10z"/></symbol>
+      <symbol id="sprig" viewBox="0 0 120 40"><path d="M2 30 C30 26 60 18 118 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <g fill="currentColor" opacity=".85"><ellipse cx="22" cy="22" rx="7" ry="3" transform="rotate(-35 22 22)"/><ellipse cx="30" cy="31" rx="7" ry="3" transform="rotate(25 30 31)"/>
+        <ellipse cx="48" cy="16" rx="7" ry="3" transform="rotate(-40 48 16)"/><ellipse cx="57" cy="25" rx="7" ry="3" transform="rotate(20 57 25)"/>
+        <ellipse cx="76" cy="10" rx="7" ry="3" transform="rotate(-40 76 10)"/><ellipse cx="85" cy="19" rx="7" ry="3" transform="rotate(15 85 19)"/><circle cx="116" cy="6" r="3.5"/></g></symbol>
+      <symbol id="bow" viewBox="0 0 160 150">
+        <defs><linearGradient id="velvet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a2a38"/><stop offset=".45" stop-color="#5a1420"/><stop offset=".7" stop-color="#7a2231"/><stop offset="1" stop-color="#3e0c15"/></linearGradient></defs>
+        <path d="M78 62 C 40 20, 4 26, 10 56 C 14 80, 52 82, 78 68z" fill="url(#velvet)"/>
+        <path d="M82 62 C 120 20, 156 26, 150 56 C 146 80, 108 82, 82 68z" fill="url(#velvet)"/>
+        <path d="M74 70 C 62 100, 50 124, 36 146 L 54 140 L 60 150 C 70 124, 80 100, 84 72z" fill="url(#velvet)"/>
+        <path d="M86 70 C 98 100, 112 122, 128 142 L 110 138 L 104 148 C 92 124, 82 100, 78 72z" fill="url(#velvet)"/>
+        <path d="M30 46 C 46 40, 62 48, 72 60" stroke="#a84556" stroke-width="2" fill="none" opacity=".6"/>
+        <path d="M130 46 C 114 40, 98 48, 88 60" stroke="#a84556" stroke-width="2" fill="none" opacity=".6"/>
+        <ellipse cx="80" cy="64" rx="13" ry="11" fill="#4a0f19"/><ellipse cx="77" cy="60" rx="5" ry="3" fill="#a84556" opacity=".5"/>
+      </symbol>
+      <symbol id="rose" viewBox="0 0 220 120">
+        <path d="M70 62 C 110 70, 160 86, 218 112" stroke="#6b6a3c" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g fill="#6b6a3c"><path d="M120 76 l6 -9 l1 11z"/><path d="M165 93 l8 -6 l-2 10z"/><ellipse cx="96" cy="78" rx="14" ry="5" transform="rotate(25 96 78)"/><ellipse cx="140" cy="76" rx="12" ry="4.5" transform="rotate(-10 140 76)"/></g>
+        <g>
+          <path d="M18 60 C 10 30, 40 10, 62 22 C 80 32, 82 58, 70 70 C 56 84, 26 82, 18 60z" fill="#c48a86"/>
+          <path d="M24 56 C 22 34, 44 22, 60 32 C 72 42, 70 60, 60 66 C 46 74, 28 70, 24 56z" fill="#b06f6e"/>
+          <path d="M34 50 C 34 38, 48 32, 56 40 C 62 48, 58 58, 50 60 C 42 62, 34 58, 34 50z" fill="#9a5a5c"/>
+          <path d="M40 46 C 44 40, 52 42, 52 48" stroke="#6e3a3e" stroke-width="2" fill="none"/>
+          <path d="M18 60 C 10 30, 40 10, 62 22" stroke="#7a4446" stroke-width="2.5" fill="none" opacity=".7"/>
+          <path d="M70 70 C 56 84, 26 82, 18 60" stroke="#e0b4a8" stroke-width="2" fill="none" opacity=".6"/>
+          <path d="M60 66 C 66 72, 70 76, 74 66 C 72 60, 68 62, 66 64" fill="#8a4e50"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="top">
+    <!-- Faint copperplate handwriting across the letter: lines from public-domain poems -->
+    <svg class="script" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g transform="rotate(-4 600 260)">
+        <text x="-20" y="70">Shall I compare thee to a summer's day? Thou art more lovely and more temperate.</text>
+        <text x="40" y="130">A thing of beauty is a joy for ever: its loveliness increases; it will never</text>
+        <text x="-60" y="190">pass into nothingness, but still will keep a bower quiet for us, and a sleep</text>
+        <text x="10" y="250">Hope is the thing with feathers that perches in the soul, and sings the tune</text>
+        <text x="-30" y="310">without the words, and never stops at all. She walks in beauty, like the night</text>
+        <text x="30" y="370">of cloudless climes and starry skies; and all that's best of dark and bright</text>
+        <text x="-50" y="430">meet in her aspect and her eyes. When I have fears that I may cease to be</text>
+        <text x="20" y="490">before my pen has glean'd my teeming brain. Bright star, would I were steadfast</text>
+      </g>
+    </svg>
+    <div class="wrap top-row">
+      <a href="#/" class="logo">Quote Me</a>
+      <nav class="nav">
+        <a href="#/books" data-page="books">The shelves</a>
+        <a href="#/monthly" data-page="monthly">Quote of the Month</a>
+        <a href="#/salon" data-page="salon">The Salon</a>
+        <a href="#/reports" data-page="reports" id="nav-reports" hidden>Reports</a>
+        <a href="#/" id="nav-user" class="who" hidden></a>
+        <button id="btn-login" class="btn ghost">Log in</button>
+        <button id="btn-signup" class="btn ink">Join the reading room</button>
+        <button id="btn-logout" class="btn ghost" hidden>Log out</button>
+      </nav>
+    </div>
+
+    <div class="wrap hero">
+      <div class="hero-text">
+        <p class="hand hero-note">my dearest reader,</p>
+        <h1>Here are the lines we read twice, then copied out by hand.</h1>
+        <form id="search-form" class="search" role="search">
+          <label for="q" class="sr">Search quotes, books or authors</label>
+          <svg class="search-quill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C12 4 7 9 5 17l-2 4 1 .5 2-3.5c3 0 6-1 8-3l-3-.5 4-1.5c2-2 4-6 5-10z" fill="currentColor"/></svg>
+          <input id="q" type="search" placeholder="Seek a line, a book, a poet… try “courage” or “Carroll”" autocomplete="off">
+          <button class="btn rose" type="submit">Seek</button>
+        </form>
+        <div id="genres" class="chips" aria-label="Filter by genre"></div>
+        <p id="stats" class="stats hand"></p>
+      </div>
+    </div>
+    <svg class="deckle" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1200 V12 C1150 22 1110 8 1060 18 S960 26 900 14 S800 4 740 18 S630 28 570 14 S470 6 410 20 S300 26 240 12 S120 6 60 18 S10 22 0 14z"/></svg>
+  </header>
+
+  <main id="view" class="wrap" tabindex="-1"></main>
+
+  <footer class="foot wrap">
+    <svg class="foot-sprig" aria-hidden="true"><use href="#sprig"/></svg>
+    <p>Quote Me is a community archive, kept by readers. Keep quotes short, credit the book, and add only a line or two from any modern work.</p>
+  </footer>
+
+  <dialog id="dlg">
+    <form id="dlg-form" method="dialog" novalidate>
+      <svg class="dlg-sprig" aria-hidden="true"><use href="#sprig"/></svg>
+      <h2 id="dlg-title"></h2>
+      <div id="dlg-body"></div>
+      <p id="dlg-error" class="err" role="alert"></p>
+      <div class="dlg-actions">
+        <button type="button" class="btn ghost" id="dlg-cancel">Not now</button>
+        <button type="submit" class="btn ink" id="dlg-submit"></button>
+      </div>
+      <p id="dlg-switch" class="switch"></p>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast hand" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
