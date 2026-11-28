@@ -1,13 +1,45 @@
-// Database setup: SQLite via better-sqlite3, with full-text search (FTS5) on quotes.
+// Database setup: Node's built-in SQLite (node:sqlite), with full-text search (FTS5) on quotes.
+// Built in to Node 22.13+, so there is nothing to compile — it runs the same on Windows, Mac and hosting servers.
 const path = require('path');
-const Database = require('better-sqlite3');
+const fs = require('fs');
+const { DatabaseSync } = require('node:sqlite');
 
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'data', 'quotes.db');
-require('fs').mkdirSync(path.dirname(DB_PATH), { recursive: true });
+fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
 
-const db = new Database(DB_PATH);
-db.pragma('journal_mode = WAL');
-db.pragma('foreign_keys = ON');
+const raw = new DatabaseSync(DB_PATH);
+raw.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+
+// A small adapter so the rest of the app can use the familiar better-sqlite3 style:
+//  - named values like @viewer can be passed as { viewer: 1 }, and extra keys are ignored
+//  - db.transaction(fn) runs fn inside BEGIN / COMMIT, rolling back on error
+function prepare(sql) {
+  const stmt = raw.prepare(sql);
+  const names = [...new Set((sql.match(/@\w+/g) || []).map(n => n.slice(1)))];
+  const bind = args => {
+    if (args.length === 1 && args[0] && typeof args[0] === 'object' && !Array.isArray(args[0])) {
+      const picked = {};
+      for (const n of names) picked[n] = args[0][n] === undefined ? null : args[0][n];
+      return [picked];
+    }
+    return args;
+  };
+  return {
+    run: (...args) => stmt.run(...bind(args)),
+    get: (...args) => stmt.get(...bind(args)),
+    all: (...args) => stmt.all(...bind(args)),
+  };
+}
+
+function transaction(fn) {
+  return (...args) => {
+    raw.exec('BEGIN');
+    try { const result = fn(...args); raw.exec('COMMIT'); return result; }
+    catch (err) { raw.exec('ROLLBACK'); throw err; }
+  };
+}
+
+const db = { prepare, transaction, exec: sql => raw.exec(sql) };
 
 db.exec(`
 CREATE TABLE IF NOT EXISTS users (
