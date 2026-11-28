@@ -1,0 +1,20 @@
+{
+  "name": "quote-me",
+  "version": "1.0.0",
+  "description": "Interactive quote archive with search, accounts and community-added quotes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
